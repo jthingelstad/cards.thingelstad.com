@@ -129,18 +129,24 @@ for Another Thing podcast episodes… we need that one too").
   claude.ai/artifact/7knUfs7P2AEjjcnTrDLrea; Jamie: "Approved: build Things 4
   Good cards on cards.thingelstad.com with direction B, owner "The Thingelstad
   Family", the candle photos as shown, no totals on Numbers, not in the sites
-  strip") reads as the site does: a candle photo under a warm dark (`#1c140e`),
-  the page's eyebrow (`p-kicker`) in candlelight capitals beside the site's
-  favicon candle, a marigold bar, the heading (`p-name`) in Newsreader with
-  its last words (`p-accent`, "100% for good.") in the site's pale pine
-  italic, a line under it (`p-summary`) in Hanken Grotesk, and the sale's
-  facts (`p-fact`) as pills. The photo (`u-featured`) is one the site cuts to
-  the card's photo area and serves from its own `/images/cards/`, the only
-  photos fetched for it. The band names the family, not Jamie (the entry's
-  `owner`). Each page publishes these as `<data>` elements in an h-entry
-  that `base.njk` writes from the page's `card` front matter; the front
-  page's facts come from the site's own sale dates and price, and no card
-  carries a running total.
+  strip") reads as the site does. Since 2026-12-07 that is the jar-label
+  look the site took that day (Jamie: "Approved: restyle the Things 4 Good
+  share cards on cards.thingelstad.com to the jar-label look"), the one white
+  card in the set: white stock and black ink, the page's eyebrow (`p-kicker`)
+  in typewriter capitals beside the site's favicon candle, a marigold bar,
+  the heading (`p-name`) in Courier Prime (the site's stand-in for the
+  labels' American Typewriter) with its last words (`p-accent`, "100% for
+  good.") in the deep marigold `#c9701a`, upright, a line under it
+  (`p-summary`) in Hanken Grotesk, and the sale's facts (`p-fact`) in
+  hairline boxes. The candle photo (`u-featured`) stands on the right, 440px
+  wide and full height, cropped from the one the site cuts to the card and
+  serves from its own `/images/cards/`, the only photos fetched for it; a
+  page without one keeps its words across the card. Before that (2026-10-25)
+  it was the photo under a warm dark with a Newsreader heading. The band names
+  the family, not Jamie (the entry's `owner`). Each page publishes these as
+  `<data>` elements in an h-entry that `base.njk` writes from the page's
+  `card` front matter; the front page's facts come from the site's own sale
+  dates and price, and no card carries a running total.
 - **A Road Sign Math page** (2026-10-31; Jamie: "the road sign image should
   be edge-to-edge, the solution (math) should be MathJax rendered as an
   overlay on top of it"). A sign (`/rsm/signs/<slug>.png`, an h-entry) is its
@@ -252,7 +258,9 @@ passed over). A new layout follows these; a change to one of them is Jamie's
 call, shown on a canvas first.
 
 - **Dark, always.** Black (`#16161a`), a site's own ground, or a photo
-  darkened under the words; words in white. No white cards.
+  darkened under the words; words in white. No white cards, but one: Things
+  4 Good is white stock above the dark band, as its jar labels and site are
+  (Jamie, 2026-12-07).
 - **The band closes every card**: `band(site)` via `darkCard`, `#0e0e12`, the
   owner's name, the site's label and its host. The label's colour is the
   site's `mark`: its dark-mode `--jt-*-text` value in `shared/tokens.css` (the
@@ -270,8 +278,8 @@ call, shown on a canvas first.
   400, 500 and 600 and Inter Tight 700 and 800 are loaded (`FONTS` in
   `src/render.mjs`), so an Inter weight of 700 (the kickers) draws as 600;
   load a weight before designing with it. Things 4 Good, which isn't one of
-  the strip sites and has its own type, draws its headings in Newsreader 500
-  (and its italic) and its line in Hanken Grotesk 500, loaded for it, and
+  the strip sites and has its own type, draws its headings in Courier Prime
+  400 and its line in Hanken Grotesk 500, loaded for it, and
   Road Sign Math in its Overpass 700 and 800; their bands are Inter, as on
   every card. No italics on sans-serif type
   (thingelstad.com AGENTS.md).

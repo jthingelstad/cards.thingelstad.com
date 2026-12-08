@@ -347,12 +347,14 @@ test('a screenshot runs off the corner of the card, framed, beside the words', (
   assert.match(JSON.stringify(cardFor(post, { site: SITES.www, photo: { src: DOT, screenshot: true } })), /"width":700,"height":562/);
 });
 
-test('a Things 4 Good card reads as its site: candle, serif heading, pale pine accent, facts and the family', () => {
+test('a Things 4 Good card reads as its jar labels: candle, typewriter heading, marigold accent, facts and the family', () => {
   const tree = cardFor(T4G_HOME, { site: SITES.t4g, photo: { src: DOT, width: 1200, height: 562 } });
   const words = JSON.stringify(tree);
   assert.deepEqual(texts(tree), [
     '6TH ANNUAL FALL FUNDRAISER',
-    'Hand-poured candles,',
+    // Beside the photo the typewriter's wide line breaks the heading in two.
+    'Hand-poured',
+    'candles,',
     '100% for good.',
     'Nov 7–8, 2026',
     'Minneapolis',
@@ -361,10 +363,13 @@ test('a Things 4 Good card reads as its site: candle, serif heading, pale pine a
     'Things 4 Good',
     'things4good.xyz',
   ]);
-  assert.match(words, /"fontFamily":"Newsreader"/);
-  assert.match(words, /"fontStyle":"italic","color":"#9fdcc6"/);
+  assert.match(words, /"fontFamily":"Courier Prime"/);
+  assert.match(words, /"color":"#c9701a","lineClamp":1},"children":"100% for good."/);
+  assert.ok(!words.includes('"fontStyle":"italic"'));
   assert.match(words, /"color":"#f2a65a"},"children":"Things 4 Good"/);
-  assert.match(words, /"backgroundColor":"#1c140e"/);
+  // White stock above the dark band, the photo standing on the right.
+  assert.match(words, /"backgroundColor":"#ffffff"/);
+  assert.match(words, /"right":0,"width":440,"height":562/);
   // A line under the heading, in the site's grotesk; no photo, no photo drawn.
   const plain = cardFor({ ...T4G_HOME, accent: '', facts: [], text: 'Everything about the candles.' }, { site: SITES.t4g, photo: null });
   assert.match(JSON.stringify(plain), /"fontFamily":"Hanken Grotesk"/);
