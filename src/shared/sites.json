@@ -1,5 +1,5 @@
 {
-  "$comment": "Canonical cross-site data for Jamie's sites. Edit here only; consumers vendor a copy (www.thingelstad.com/scripts/sync-shared.sh -> thing-hugo/data/sites.json; npm run sites:sync in thingy.thingelstad.com/web, weekly.thingelstad.com, another.thingelstad.com, thingelstad.xyz and links.thingelstad.xyz). in_sites_strip picks the sites the sites strip and the blog's footer list, and strip_label is the one label a site has in that strip on every site, its own included; in_publishing_system says only whether WT Builder and librarian-thing work with the site. Call these sites or properties, never a network.",
+  "$comment": "Canonical cross-site data for Jamie's sites. Edit here only; consumers vendor a copy (www.thingelstad.com/scripts/sync-shared.sh -> thing-hugo/data/sites.json; npm run sites:sync in thingy.thingelstad.com/web, weekly.thingelstad.com, another.thingelstad.com, thingelstad.xyz and links.thingelstad.xyz). in_sites_strip picks the sites the sites strip and the blog's footer list, and strip_label is the one label a site has in that strip on every site, its own included; strip_all is the link that ends the strip on every site, to the list of everything live on thingelstad.xyz; in_publishing_system says only whether WT Builder and librarian-thing work with the site. Call these sites or properties, never a network.",
   "owner": {
     "name": "Jamie Thingelstad",
     "url": "https://www.thingelstad.com/",
@@ -9,6 +9,11 @@
       "https://micro.blog/jthingelstad",
       "https://github.com/jthingelstad"
     ]
+  },
+  "strip_all": {
+    "label": "All Things",
+    "url": "https://thingelstad.xyz/all/",
+    "description": "Every site and project of Jamie's that is live today, in one list."
   },
   "sites": [
     {
@@ -151,6 +156,20 @@
       "feeds": {},
       "subscribe_url": null,
       "$comment": "Here for its share cards (cards.thingelstad.com, 2026-10-31): sign, player and Home cards. Not in the sites strip and not in the publishing system. Feeds are left empty here until the site's own feeds settle."
+    },
+    {
+      "id": "mcp",
+      "name": "thingelstad.com MCP",
+      "short_name": "MCP",
+      "strip_label": "MCP",
+      "url": "https://mcp.thingelstad.com/",
+      "description": "Jamie Thingelstad's archive as tools for an AI: The Weekly Thing, the blog, Another Thing, Things I've built and Linking Things, through one remote MCP server.",
+      "kind": "mcp",
+      "in_publishing_system": false,
+      "in_sites_strip": false,
+      "feeds": {},
+      "subscribe_url": null,
+      "$comment": "The public MCP server, its own project since 2026-12-06 (repository mcp.thingelstad.com). Listed so other sites can name and link it; out of the sites strip (Jamie, 2026-12-06) and outside the publishing system: it serves the Librarian's tools and holds no content of its own."
     }
   ]
 }
