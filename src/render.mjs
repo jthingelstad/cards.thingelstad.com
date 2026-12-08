@@ -10,9 +10,9 @@
 //
 // The fonts are static Inter (400, 500, 600) and Inter Tight (700, 800) from
 // Fontsource 5.3.0, the release the sites' shared/fonts come from, and for
-// Things 4 Good's cards its own faces: Newsreader 500 (upright and italic) and
-// Hanken Grotesk 500 (2026-10-25), and for Road Sign Math's Overpass 700 and
-// 800 (2026-10-31). Satori reads WOFF but not WOFF2 or variable
+// Things 4 Good's cards its own faces: Courier Prime 400, its jar labels'
+// typewriter (since 2026-12-07; Newsreader before), and Hanken Grotesk 500,
+// and for Road Sign Math's Overpass 700 and 800 (2026-10-31). Satori reads WOFF but not WOFF2 or variable
 // fonts, so the card carries its own static copies (tools/package.mjs puts
 // them beside the bundle as fonts/).
 //
@@ -33,8 +33,7 @@ export const FONTS = [
   ['Inter', 600, 'inter'],
   ['Inter Tight', 700, 'inter-tight'],
   ['Inter Tight', 800, 'inter-tight'],
-  ['Newsreader', 500, 'newsreader'],
-  ['Newsreader', 500, 'newsreader', 'italic'],
+  ['Courier Prime', 400, 'courier-prime'],
   ['Hanken Grotesk', 500, 'hanken-grotesk'],
   ['Overpass', 700, 'overpass'],
   ['Overpass', 800, 'overpass'],

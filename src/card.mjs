@@ -685,89 +685,87 @@ function linkCard(post, { site }) {
   return darkCard(backdrop, over(top, words), site, LINKS.ground);
 }
 
-// Things 4 Good, as its site reads (2026-10-25, the canvas at
-// claude.ai/artifact/7knUfs7P2AEjjcnTrDLrea, direction B): a candle photo
-// under warm dark, the page's eyebrow in candlelight capitals beside the
-// site's candle, a marigold bar, the heading in Newsreader with its accent
-// in the site's pale pine italic, a line in Hanken Grotesk, and the sale's
-// facts as pills. Its own faces, since the site's are; the band is Inter, as
-// on every card. A page whose photo can't be had keeps its words on the warm
-// ground.
+// Things 4 Good, drawn like its jar labels (2026-12-07; Jamie: "Approved:
+// restyle the Things 4 Good share cards on cards.thingelstad.com to the
+// jar-label look", the day the site took that look). The one white card in
+// the set, since the site is white stock and black ink: the page's eyebrow in
+// the labels' typewriter capitals beside the site's candle, a marigold bar,
+// the heading in Courier Prime (the site's stand-in for American Typewriter,
+// which the card can't carry) with its last words in the deep marigold, a
+// line in Hanken Grotesk, and the sale's facts in hairline boxes. A page's
+// candle photo stands on the right, full height, edge to edge with the band;
+// a page without one keeps its words across the card. The band is the dark
+// one every card closes on, like the site's black footer.
 const T4G = {
-  ground: '#1c140e',
-  shade: (alpha) => `rgba(22,15,9,${alpha})`,
-  eyebrow: '#f6c48a',
+  paper: '#ffffff',
+  ink: '#111111',
+  soft: '#4a4a4a',
+  line: '#d9d4cc',
   marigold: '#ee8b26',
-  pine: '#9fdcc6',
-  cream: '#fffaf2',
-  soft: 'rgba(255,248,236,0.84)',
+  accent: '#c9701a',
 };
 // The site's favicon candle (its jar and flame), without its cream tile.
 const T4G_CANDLE = svg(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="13 4 38 53"><circle cx="32" cy="38" r="17" fill="#EE8B26"/><circle cx="32" cy="38" r="11" fill="#C9701A"/><path d="M32 6c7 7 10 13 10 19 0 7-5 12-10 12S22 32 22 25c0-6 3-12 10-19Z" fill="#18876F"/><path d="M32 12c4 5 6 9 6 13 0 4-3 7-6 7s-6-3-6-7c0-4 2-8 6-13Z" fill="#FBE3C2"/></svg>',
 );
-const SERIF = { fontFamily: 'Newsreader', fontWeight: 500, lineHeight: 1.02, letterSpacing: '-0.02em' };
+const TYPEWRITER = { fontFamily: 'Courier Prime', fontWeight: 400, lineHeight: 1.08, letterSpacing: '-0.01em' };
+const T4G_PHOTO_WIDTH = 440;
 
 function t4gCard(post, { site, photo }) {
-  const width = 940;
+  const width = photo ? WIDTH - T4G_PHOTO_WIDTH - PAD * 2 : 940;
   const heading = post.headline || post.title;
   const accent = post.accent ?? '';
   const facts = post.facts ?? [];
-  // Smaller when the heading runs long. Newsreader runs narrower than Inter
-  // Tight, about 0.5em a character, so its lines are broken at 0.52.
-  const longest = Math.max(heading.length, accent.length);
-  const size = fitSize(accent ? (longest <= 22 ? 84 : 72) : heading.length <= 30 ? 84 : heading.length <= 56 ? 72 : 60, heading, width, 0.56);
-  const backdrop = photo
-    ? [
-        img(photo.src, { ...FILL, objectFit: 'cover', objectPosition: 'center' }),
-        h('div', {
-          ...FILL,
-          display: 'flex',
-          backgroundImage: `linear-gradient(90deg, ${T4G.shade(0.95)} 0%, ${T4G.shade(0.86)} 40%, ${T4G.shade(0.35)} 72%, ${T4G.shade(0.15)} 100%)`,
-        }),
-        h('div', {
-          ...FILL,
-          display: 'flex',
-          backgroundImage: `linear-gradient(180deg, ${T4G.shade(0.55)} 0%, ${T4G.shade(0)} 28%, ${T4G.shade(0)} 62%, ${T4G.shade(0.7)} 100%)`,
-        }),
-      ]
-    : [h('div', { ...FILL, display: 'flex', backgroundImage: 'radial-gradient(circle at 88% 92%, rgba(238,139,38,0.34) 0%, rgba(238,139,38,0.12) 30%, rgba(28,20,14,0) 58%)' })];
+  // Courier Prime is monospaced, 0.6em a character, so its lines are broken
+  // at 0.62 and nothing runs past its column.
+  const start = photo ? (heading.length <= 40 ? 64 : 54) : accent || heading.length <= 30 ? 80 : heading.length <= 56 ? 68 : 58;
+  const size = fitSize(start, `${heading} ${accent}`, width, 0.62);
   const fact = (text) =>
     h(
       'div',
-      {
-        display: 'flex',
-        marginRight: 10,
-        padding: '8px 18px',
-        borderRadius: 999,
-        backgroundColor: 'rgba(255,250,242,0.10)',
-        border: '1px solid rgba(255,250,242,0.20)',
-        fontSize: 20,
-        fontWeight: 600,
-        color: T4G.cream,
-      },
+      { display: 'flex', marginRight: 10, padding: '7px 14px', borderRadius: 4, border: `1px solid ${T4G.line}`, fontSize: 20, fontWeight: 500, fontFamily: 'Hanken Grotesk', color: T4G.ink },
       text,
     );
-  return darkCard(
-    backdrop,
-    over(
-      kicker(post.kicker, T4G.eyebrow, T4G_CANDLE),
+  const words = tree(
+    'div',
+    { display: 'flex', flexDirection: 'column', justifyContent: 'space-between', width: width + PAD * 2, height: ABOVE, boxSizing: 'border-box', padding: `46px ${PAD}px 46px ${PAD}px` },
+    [
+      tree('div', { display: 'flex', alignItems: 'center', fontFamily: 'Courier Prime', fontSize: 21, letterSpacing: '0.08em', color: T4G.ink }, [
+        img(T4G_CANDLE, { width: 40, height: 40, marginRight: 14 }),
+        h('div', { display: 'block', lineClamp: 2 }, (post.kicker || ' ').toUpperCase()),
+      ]),
       tree('div', { display: 'flex', flexDirection: 'column', width }, [
-        bar(T4G.marigold),
-        headline(heading, { ...SERIF, fontSize: size }, { width, lines: accent ? 2 : 3, em: 0.52 }),
-        accent && h('div', { display: 'block', ...SERIF, fontSize: size, lineHeight: 1.04, fontStyle: 'italic', color: T4G.pine, lineClamp: 1 }, accent),
+        h('div', { display: 'flex', width: 56, height: 5, backgroundColor: T4G.marigold, marginBottom: 22 }),
+        headline(heading, { ...TYPEWRITER, fontSize: size, color: T4G.ink }, { width, lines: accent ? 2 : 3, em: 0.62 }),
+        accent && h('div', { display: 'block', ...TYPEWRITER, fontSize: size, color: T4G.accent, lineClamp: 1 }, accent),
         post.text &&
           h(
             'div',
-            { display: 'block', marginTop: 20, maxWidth: 760, fontFamily: 'Hanken Grotesk', fontWeight: 500, fontSize: 26, lineHeight: 1.42, color: T4G.soft, lineClamp: 3 },
-            excerpt(post.text, 170),
+            { display: 'block', marginTop: 20, maxWidth: 760, fontFamily: 'Hanken Grotesk', fontWeight: 500, fontSize: photo ? 23 : 26, lineHeight: 1.42, color: T4G.soft, lineClamp: 3 },
+            excerpt(post.text, photo ? 150 : 170),
           ),
-        facts.length > 0 && tree('div', { display: 'flex', marginTop: 24, textShadow: 'none' }, facts.slice(0, 4).map(fact)),
+        facts.length > 0 && tree('div', { display: 'flex', flexWrap: 'wrap', marginTop: 26 }, facts.slice(0, 4).map(fact)),
       ]),
-      { color: T4G.cream, textShadow: photo ? '0 2px 16px rgba(10,6,3,0.45)' : 'none', padding: `46px ${PAD}px 46px ${PAD}px` },
-    ),
-    site,
-    T4G.ground,
+    ],
+  );
+  return h(
+    'div',
+    { display: 'flex', flexDirection: 'column', width: WIDTH, height: HEIGHT, backgroundColor: T4G.paper, fontFamily: 'Inter', color: T4G.ink },
+    tree('div', { display: 'flex', position: 'relative', width: WIDTH, height: ABOVE, flexShrink: 0, overflow: 'hidden' }, [
+      words,
+      photo &&
+        img(photo.src, {
+          position: 'absolute',
+          top: 0,
+          right: 0,
+          width: T4G_PHOTO_WIDTH,
+          height: ABOVE,
+          objectFit: 'cover',
+          objectPosition: 'center',
+          borderLeft: `1px solid ${T4G.line}`,
+        }),
+    ]),
+    band(site),
   );
 }
 
