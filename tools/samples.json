@@ -13,6 +13,8 @@
     { "url": "https://links.thingelstad.xyz/links/11ad6e13661a/", "shows": "links: a saved link with Jamie's note and an issue" },
     { "url": "https://links.thingelstad.xyz/links/a247e5eef435/", "shows": "links: a saved link, no note" },
     { "url": "https://links.thingelstad.xyz/links/2ca5ff97f513/", "shows": "links: a long title on three lines" },
+    { "url": "https://links.thingelstad.xyz/links/9ba3e32873c9/", "shows": "links: a title in Cyrillic" },
+    { "url": "https://links.thingelstad.xyz/links/d739042cee12/", "shows": "links: a Greek letter in a title, and a note that names micro.blog" },
     { "url": "https://links.thingelstad.xyz/", "shows": "links: the front page, the whole sky with nothing lit" },
     { "url": "https://links.thingelstad.xyz/issues/354/", "shows": "links: an issue's links lit in the sky, with its count" },
     { "url": "https://links.thingelstad.xyz/years/2025/", "shows": "links: a finished year, a thousand links lit, with its count" },

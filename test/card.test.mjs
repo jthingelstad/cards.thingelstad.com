@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import path from 'node:path';
 import { test } from 'node:test';
 import { breakLines, cardFor, clip, countParts, durationLabel, excerpt, fitSize, formatDate, HEIGHT, lede, OVERLAY, overPhoto, WIDTH } from '../src/card.mjs';
 import jpeg from 'jpeg-js';
 import { dimensions } from '../src/post.mjs';
 import { SITES } from '../src/sites.mjs';
-import { emojiAsset, emojiFiles, render } from '../src/render.mjs';
+import { emojiAsset, emojiFiles, FONTS, render, withFamilies } from '../src/render.mjs';
 import { stageAssets } from '../tools/package.mjs';
 
 test('dates are Jamie\'s calendar day', () => {
@@ -15,6 +17,10 @@ test('dates are Jamie\'s calendar day', () => {
 
 test('an excerpt ends at a sentence where one fits, else at a word', () => {
   assert.equal(excerpt('Short.', 50), 'Short.');
+  assert.equal(
+    excerpt("I find Hugo confusing. I don't run it directly, but I use micro.blog and it uses Hugo to render the sites I have there.", 80),
+    "I find Hugo confusing. I don't run it directly, but I use micro.blog and it uses…",
+  );
   assert.equal(excerpt('One sentence here. Another one that runs long past the end.', 30), 'One sentence here.');
   assert.equal(excerpt('a few words that run on and on without stopping at all', 30), 'a few words that run on and on…');
 });
@@ -374,4 +380,20 @@ test('a Things 4 Good card reads as its jar labels: candle, typewriter heading, 
   const plain = cardFor({ ...T4G_HOME, accent: '', facts: [], text: 'Everything about the candles.' }, { site: SITES.t4g, photo: null });
   assert.match(JSON.stringify(plain), /"fontFamily":"Hanken Grotesk"/);
   assert.ok(!JSON.stringify(plain).includes('"type":"img","props":{"src":"data:image/png'));
+});
+
+test('accented Latin, Cyrillic and Greek letters have a glyph in every Inter weight', async () => {
+  const dir = await stageAssets();
+  const { default: satori } = await import('satori');
+  const fonts = await Promise.all(FONTS.map(async (font) => ({ ...font, data: await fs.readFile(path.join(dir, 'fonts', font.file)) })));
+  const missing = [];
+  for (const [fontFamily, fontWeight] of [['Inter', 400], ['Inter', 500], ['Inter', 600], ['Inter Tight', 700], ['Inter Tight', 800]]) {
+    const words = { type: 'div', props: { style: { display: 'flex' }, children: { type: 'div', props: { style: { fontFamily, fontWeight }, children: 'Łódź ş Многокан Ґ ΔY μέγα' } } } };
+    const loadAdditionalAsset = async (language, segment) => {
+      missing.push(`${fontFamily} ${fontWeight}: ${segment}`);
+      return [];
+    };
+    await satori(withFamilies(words), { width: 800, height: 100, fonts, loadAdditionalAsset });
+  }
+  assert.deepEqual(missing, []);
 });

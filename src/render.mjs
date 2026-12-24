@@ -38,8 +38,41 @@ export const FONTS = [
   ['Overpass', 700, 'overpass'],
   ['Overpass', 800, 'overpass'],
 ].flatMap(([name, weight, pkg, style = 'normal']) =>
-  ['latin', 'latin-ext'].map((subset) => ({ name, weight, style, pkg, file: `${pkg}-${subset}-${weight}-${style}.woff` })),
+  ['latin', 'latin-ext', ...(pkg.startsWith('inter') ? ['cyrillic', 'cyrillic-ext', 'greek'] : [])].map((subset) => ({
+    name: subset === 'latin' ? name : `${name} ${subset}`,
+    family: name,
+    weight,
+    style,
+    pkg,
+    file: `${pkg}-${subset}-${weight}-${style}.woff`,
+  })),
 );
+
+// Satori reads one file for a font name, so each file has its own name, and a
+// style that asks for Inter gets the list: Inter, Inter latin-ext, and so on.
+// Under one name only the first file was read, and "Łódź" drew as boxes.
+const FAMILIES = Object.fromEntries(
+  [...new Set(FONTS.map((font) => font.family))].map((family) => [
+    family,
+    [...new Set(FONTS.filter((font) => font.family === family).map((font) => font.name))].join(', '),
+  ]),
+);
+
+/** An element tree with every font family spelled out as its files' names. */
+export function withFamilies(node) {
+  if (Array.isArray(node)) return node.map(withFamilies);
+  if (!node?.props) return node;
+  const { style, children } = node.props;
+  const family = FAMILIES[style?.fontFamily];
+  return {
+    ...node,
+    props: {
+      ...node.props,
+      ...(family && { style: { ...style, fontFamily: family } }),
+      ...(children !== undefined && { children: withFamilies(children) }),
+    },
+  };
+}
 
 const ZWJ = 0x200d;
 const VS16 = 0xfe0f;
@@ -105,7 +138,7 @@ const QUALITY = 82;
 /** The image for an element tree: a PNG, or with format 'jpeg' a JPEG. */
 export async function render(element, dir, { format = 'png' } = {}) {
   const fonts = await prepare(dir);
-  const svg = await satori(element, { width: WIDTH, height: HEIGHT, fonts, loadAdditionalAsset: emojiAsset(dir) });
+  const svg = await satori(withFamilies(element), { width: WIDTH, height: HEIGHT, fonts, loadAdditionalAsset: emojiAsset(dir) });
   const resvg = new Resvg(svg, { fitTo: { mode: 'width', value: WIDTH }, font: { loadSystemFonts: false } });
   const image = resvg.render();
   try {
