@@ -7,6 +7,9 @@
 //                                      through CloudFront until it reports the key
 //                                      and clear the cards that now draw differently
 //   node tools/deploy.mjs apply --clear-all   the same, clearing every card
+//   node tools/deploy.mjs apply --keep-cache  the same, clearing none: for a change
+//                                      whose cards differ in their bytes but not to
+//                                      the eye (say why in the pull request)
 //   node tools/deploy.mjs certificate  create the cards-certificate stack and print
 //                                      the ACM validation record for Namecheap
 //
@@ -63,8 +66,10 @@ const ROLE = ':assumed-role/ProjectsCloudEngineer/';
 
 const mode = process.argv[2];
 if (!['plan', 'apply', 'certificate'].includes(mode))
-  throw new Error('Usage: node tools/deploy.mjs plan|apply [--clear-all]|certificate');
+  throw new Error('Usage: node tools/deploy.mjs plan|apply [--clear-all|--keep-cache]|certificate');
 const clearAll = process.argv.includes('--clear-all');
+const keepCache = process.argv.includes('--keep-cache');
+if (clearAll && keepCache) throw new Error('--clear-all and --keep-cache are opposites; pass one');
 const RECORD = 'cache/drawn-by.json';
 
 const config = JSON.parse(await fs.readFile(CONFIG, 'utf8'));
@@ -204,6 +209,7 @@ async function drawnBy(s3, Bucket, live) {
 /** The paths to clear for a move from one package to another: [] for none. */
 async function toClear(s3, Bucket, from, manifest) {
   if (clearAll) return { paths: ['/*'], reasons: { all: '--clear-all' } };
+  if (keepCache) return { paths: [], reasons: { all: '--keep-cache: kept whatever the samples say' } };
   if (!from) return { paths: ['/*'], reasons: { all: 'no package on record' } };
   if (from === manifest.key) return { paths: [], reasons: {} };
   const { Body } = await s3.send(new GetObjectCommand({ Bucket, Key: from }));
@@ -244,7 +250,9 @@ async function apply() {
   console.log(
     clear.paths.length
       ? `Cards drawn by ${cachedBy || 'none'}: clear ${clear.paths.join(' ')}`
-      : 'Cards: every sample draws the same; nothing to clear',
+      : keepCache
+        ? 'Cards: --keep-cache, nothing cleared'
+        : 'Cards: every sample draws the same; nothing to clear',
   );
   for (const [site, reason] of Object.entries(clear.reasons)) console.log(`  ${site}: ${reason}`);
   if (Key !== manifest.key) {
