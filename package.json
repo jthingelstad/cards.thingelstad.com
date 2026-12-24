@@ -25,7 +25,7 @@
     "jpeg-js": "^0.4.4",
     "mathjax-full": "3.2.2",
     "microformats-parser": "^2.0.6",
-    "parse5": "^8.0.1",
+    "parse5": "^8.1.1",
     "satori": "^0.63.2"
   },
   "devDependencies": {
@@ -43,6 +43,7 @@
     "esbuild": "^0.28.2"
   },
   "overrides": {
-    "fflate": "^0.7.5"
+    "fflate": "^0.7.5",
+    "parse5": "$parse5"
   }
 }
