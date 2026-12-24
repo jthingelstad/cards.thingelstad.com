@@ -391,8 +391,11 @@ maker ships first, so the page never names a card it can't draw):
   sample is like (CJK text, say) isn't seen: add a sample for every new way a
   card is drawn, or deploy with `npm run deploy -- --clear-all`.
 - `npm run certificate` — the `cards-certificate` stack, printing the ACM
-  validation record. DNS is at Namecheap and records there are Jamie's to add.
-  Once the certificate is ISSUED, the next deploy gives the distribution its
+  validation record. The thingelstad.com zone is in Route 53 since the DNS
+  migration, so the record goes in the zone stack
+  (`projects-sysadmin/config/dns-thingelstad-com-stack.yaml`), never in a
+  console and never at Namecheap, which is only the registrar now. Once the
+  certificate is ISSUED, the next deploy gives the distribution its
   `cards.thingelstad.com` alias.
 
 The function's reserved concurrency (10) is the cost ceiling. A made-up `v`
@@ -421,5 +424,6 @@ edge, protocol and user agent, never the client IP or the query string.
 The distribution uses the shared `edge` web ACL (projects-sysadmin `edge-waf`
 stack; rules count only until tuned).
 
-Keep the ACM validation CNAME
-(`_599951081a9a6beba0c85c6a673beb51.cards`) at Namecheap: renewal needs it.
+Keep the ACM validation CNAME (`_599951081a9a6beba0c85c6a673beb51.cards`)
+in the zone stack (`projects-sysadmin/config/dns-thingelstad-com-stack.yaml`,
+beside the `cards` alias record): renewal needs it.

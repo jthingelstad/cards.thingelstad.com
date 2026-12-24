@@ -8,7 +8,7 @@
 //                                      and clear the cards that now draw differently
 //   node tools/deploy.mjs apply --clear-all   the same, clearing every card
 //   node tools/deploy.mjs certificate  create the cards-certificate stack and print
-//                                      the ACM validation record for Namecheap
+//                                      the ACM validation record for the zone stack
 //
 // The first apply creates the stack in two steps: the code bucket, role and
 // logs alone (CodeKey empty), then, with the zip uploaded, the function, its
