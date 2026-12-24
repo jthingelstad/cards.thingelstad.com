@@ -11,7 +11,7 @@
 //                                      whose cards differ in their bytes but not to
 //                                      the eye (say why in the pull request)
 //   node tools/deploy.mjs certificate  create the cards-certificate stack and print
-//                                      the ACM validation record for Namecheap
+//                                      the ACM validation record for the zone stack
 //
 // The first apply creates the stack in two steps: the code bucket, role and
 // logs alone (CodeKey empty), then, with the zip uploaded, the function, its
