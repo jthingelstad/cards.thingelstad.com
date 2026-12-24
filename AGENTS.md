@@ -230,8 +230,11 @@ for Another Thing podcast episodes… we need that one too").
   static Inter and Inter Tight WOFF from Fontsource 5.3.0 (Satori reads no WOFF2
   or variable fonts). Emoji are Twemoji SVGs (`@twemoji/svg` 15.0.0, graphics
   CC-BY 4.0) drawn as images in the line; one newer than that set draws as
-  nothing, never as a missing-glyph box. Other scripts the fonts lack (CJK,
-  Arabic) still draw as boxes: no font is loaded for them.
+  nothing, never as a missing-glyph box. Inter and Inter Tight also
+  carry their Cyrillic and Greek files (2026-12-24; a saved link's Russian title
+  drew as boxes). Satori reads one file for a font name, so each file is named
+  for its letters and `withFamilies` lists them; under one name "Łódź" was boxes. Other scripts (CJK, Arabic) still draw as boxes: no font is
+  loaded for them.
 - `src/handler.mjs` is the Lambda: one function URL, IAM auth, invoked only by
   its CloudFront distribution (origin access control). It draws only the card
   a page names: the page's `og:image` gives the `v`, and a request with any

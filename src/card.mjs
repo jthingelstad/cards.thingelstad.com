@@ -70,7 +70,9 @@ export function formatDate(iso) {
 /** Up to limit characters, ended at a sentence where one fits, else at a word. */
 export function excerpt(text, limit) {
   if (text.length <= limit) return text;
-  const sentences = text.match(/[^.!?…]+[.!?…]+["'”’)]*\s*/g) ?? [];
+  // A sentence ends before a space or the end of the text: the dot in
+  // "micro.blog" or "2.0" does not end one.
+  const sentences = text.match(/.+?[.!?…]+["'”’)]*(?:\s+|$)/gs) ?? [];
   let kept = '';
   for (const sentence of sentences) {
     if ((kept + sentence).trim().length > limit) break;
