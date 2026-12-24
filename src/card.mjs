@@ -565,7 +565,10 @@ function screenshotCard(post, { site, photo, meta }) {
           overflow: 'hidden',
           borderRadius: 16,
           border: '1px solid rgba(255,255,255,0.16)',
-          boxShadow: '0 30px 70px rgba(0,0,0,0.55)',
+          // No boxShadow: Satori draws one as a Gaussian blur over a region
+          // four and a half times the frame, four fifths of this card's
+          // drawing time (11 s of 13 on Lambda, 2026-12), and a black shadow
+          // on this ground darkened it by three levels of grey at most.
           backgroundColor: WHITE,
         },
         img(photo.src, { width: SHOT.width, height, objectFit: 'cover', objectPosition: 'top' }),

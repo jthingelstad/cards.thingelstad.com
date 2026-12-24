@@ -389,7 +389,11 @@ maker ships first, so the page never names a card it can't draw):
   clears what the first run missed. Plan prints what apply would clear. The
   samples are the whole test, so a change that shows only on a page no
   sample is like (CJK text, say) isn't seen: add a sample for every new way a
-  card is drawn, or deploy with `npm run deploy -- --clear-all`.
+  card is drawn, or deploy with `npm run deploy -- --clear-all`. The other
+  way round, `npm run deploy -- --keep-cache` clears nothing: for a change
+  whose cards differ in their bytes but not to the eye (2026-12-24, when the
+  screenshot frame lost a shadow that cost 9 of its 11 seconds and darkened
+  the ground by three levels of grey), so the cards already drawn stay.
 - `npm run certificate` — the `cards-certificate` stack, printing the ACM
   validation record. DNS is at Namecheap and records there are Jamie's to add.
   Once the certificate is ISSUED, the next deploy gives the distribution its
