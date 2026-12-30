@@ -19,6 +19,12 @@ theme (thing-hugo `partials/meta.html`, 2.0.19, live
 the post's title, date, categories and text (micro.blog gives Hugo no
 last-edit date), so an edited post gets a new card.
 
+A standalone page of the blog can have one too (2026-12-30, for Tree Rings):
+`/www/rings.png` names https://www.thingelstad.com/rings/. It is drawn as a
+post with no date, so a wide picture in its content goes under its words. The
+page names the card in its own head; the pages the theme draws (Archive, On
+This Day) name none, so they have none.
+
 Weekly Thing issues and Another Thing episodes have cards too (2026-10-25;
 Jamie: "Weekly Thing and Another Thing issues should get custom share images
 with cards.thingelstad.com solution"). `SITES` in `src/sites.mjs` is the list,

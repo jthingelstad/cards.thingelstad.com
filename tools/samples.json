@@ -6,6 +6,7 @@
     { "url": "https://www.thingelstad.com/2026/10/24/phishing-fear.html", "shows": "blog: a titled post with a screenshot off the corner" },
     { "url": "https://www.thingelstad.com/2026/10/24/release-notes-on-a-map.html", "shows": "blog: a wide screenshot" },
     { "url": "https://www.thingelstad.com/2026/10/23/worked-with-claude-today-and.html", "shows": "blog: no photo, a micropost led by its first sentence" },
+    { "url": "https://www.thingelstad.com/rings/", "shows": "blog: a standalone page over its picture, no date" },
     { "url": "https://weekly.thingelstad.com/archive/353/", "shows": "weekly: an issue over its cover, with its counts" },
     { "url": "https://weekly.thingelstad.com/archive/1/", "shows": "weekly: an early issue with no cover, on the blue under the W" },
     { "url": "https://weekly.thingelstad.com/", "shows": "weekly: the front page" },
