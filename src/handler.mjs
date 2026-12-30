@@ -3,6 +3,7 @@
 // distribution may invoke it).
 //
 //   GET /www/<yyyy>/<mm>/<dd>/<slug>.png      the card for that blog post
+//   GET /www/<page>.png                       ... that page of the blog (/rings/)
 //   GET /weekly/archive/<n>.png               ... that Weekly Thing issue
 //   GET /another/<yyyy>/<mm>/<dd>/<slug>.png  ... that Another Thing episode
 //   GET /rsm/signs/<slug>.png              ... that Road Sign Math sign (players/<handle>, index too)

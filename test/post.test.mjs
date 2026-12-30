@@ -12,6 +12,23 @@ test('a card path names a blog post', () => {
   assert.deepEqual(postFor('/www/2009/01/02/123456.png')?.url, 'https://www.thingelstad.com/2009/01/02/123456.html');
 });
 
+test('a card path names a standalone page of the blog', () => {
+  assert.deepEqual(postFor('/www/rings.png'), { site: 'www', url: 'https://www.thingelstad.com/rings/' });
+  assert.equal(postFor('/www/on-this-day.png')?.url, 'https://www.thingelstad.com/on-this-day/');
+  for (const path of ['/www/index.png', '/www/Rings.png', '/www/rings/index.png', '/www/-rings.png', '/www/2026/10.png', '/www/a.b.png'])
+    assert.equal(postFor(path), null, path);
+});
+
+test('a standalone page is read as a post with no date', () => {
+  const photo = 'https://www.thingelstad.com/uploads/2026/tree.jpg';
+  const html = `<html><head><meta property="og:image" content="https://cards.thingelstad.com/www/rings.png?v=abc"></head><body><main class="h-entry"><h1 class="p-name">Tree Rings</h1><div class="e-content"><p>Every ring is a year. <span>Every light is a post.</span></p><img src="${photo}" width="1200" height="630" alt=""></div></main></body></html>`;
+  const post = readPost(html, 'https://www.thingelstad.com/rings/');
+  assert.equal(post.title, 'Tree Rings');
+  assert.equal(post.text, 'Every ring is a year. Every light is a post.');
+  assert.equal(post.photo, photo);
+  assert.equal(post.published, null);
+});
+
 test('a card path names a Weekly Thing issue or an Another Thing episode', () => {
   assert.deepEqual(postFor('/weekly/archive/353.png'), {
     site: 'weekly',

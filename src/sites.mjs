@@ -36,6 +36,9 @@ const IMAGE = /\.(jpe?g|png|gif|webp)(\?.*)?$/i;
 const COVER = /^https:\/\/files\.thingelstad\.com\/weekly-thing\/[A-Za-z0-9/_.-]+\.(jpe?g|png)$/i;
 
 const DATED = /^(\d{4}\/\d{2}\/\d{2}\/[A-Za-z0-9_-]+)$/;
+// A page of the blog's own at its top level (/rings/). It has a card only when
+// its og:image names one, so the pages the theme draws still have none.
+const BLOG_PAGE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const ISSUE = /^archive\/(\d{1,4}(?:-[a-z]+)?)$/;
 // A saved link's id: the first 12 hex of the md5 of its URL as saved.
 const LINK = /^links\/[0-9a-f]{12}$/;
@@ -101,10 +104,11 @@ const ENTRIES = {
   // The blog's cards read the post's own words, never a summary. The photo is
   // the first <img> in the content that is one of Jamie's uploads and not an
   // inline icon (100px wide or less stays in the text on the blog too),
-  // fetched through micro.blog's resizer at 1200px wide.
+  // fetched through micro.blog's resizer at 1200px wide. A standalone page
+  // (/www/rings.png is /rings/) is read and drawn the same way.
   www: {
     layout: 'post',
-    page: dated,
+    page: (rest) => dated(rest) ?? (rest !== 'index' && BLOG_PAGE.test(rest) ? { path: `/${rest}/` } : null),
     read: (p) => ({ text: plainText(markup(p.content)), photo: firstPhoto(markup(p.content)) }),
     photo: (src) => (UPLOADS.some((prefix) => src.startsWith(prefix)) ? `${RESIZER}${src}` : null),
   },
